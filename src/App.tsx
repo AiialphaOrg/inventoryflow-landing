@@ -10,7 +10,7 @@ import { FaqSection } from './components/FaqSection'
 import { TrialCta } from './components/TrialCta'
 import { Footer } from './components/Footer'
 import { PrintersPage } from './components/PrintersPage'
-import { WhatsAppFloat } from './components/WhatsAppFloat'
+// import { WhatsAppFloat } from './components/WhatsAppFloat'
 import { NotFoundPage, PrivacyPage, TermsPage } from './components/SecondaryPages'
 
 export default function App() {

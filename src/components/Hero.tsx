@@ -5,14 +5,14 @@ export function Hero() {
     <section
       id="hero-section"
       aria-labelledby="hero-heading"
-      className="relative min-h-[92svh] md:min-h-[100svh] flex flex-col justify-start md:justify-end pt-0 pb-10 md:pt-28 md:pb-16 px-4 sm:px-6 overflow-hidden bg-[#000000]"
+      className="relative min-h-[100svh] flex flex-col justify-between md:justify-end pt-0 pb-8 md:pt-28 md:pb-16 px-4 sm:px-6 overflow-hidden bg-[#000000]"
     >
-      {/* Mobile: uncropped top visual extending behind navbar; Desktop: full-bleed with table & devices shifted up */}
-      <div className="relative -mx-4 sm:-mx-6 md:mx-0 md:static mb-8 md:mb-0">
+      {/* Mobile: larger top visual filling upper screen; Desktop: full-bleed with table & devices shifted up */}
+      <div className="relative -mx-4 sm:-mx-6 md:mx-0 md:static mb-6 md:mb-0">
         <img
           src="/images/hero-full.jpg"
           alt="InventFlow POS tablet terminal, smartphone, and thermal printer on a modern retail counter"
-          className="w-full h-[44svh] object-cover object-[80%_62%] md:absolute md:inset-0 md:h-full md:w-full md:object-[center_68%]"
+          className="w-full h-[56svh] sm:h-[58svh] object-cover object-[80%_62%] md:absolute md:inset-0 md:h-full md:w-full md:object-[center_68%]"
         />
         <div
           aria-hidden="true"

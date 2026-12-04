@@ -1,0 +1,321 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Light Mode Tokens */
+  --bg-page: #ffffff;
+  --bg-surface: #f4f4f5;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #e4e4e7;
+  --bg-band: #f4f4f5;
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+
+  /* Brand Emerald (Light) */
+  --brand: #059669;
+  --brand-hover: #047857;
+  --brand-ink: #ffffff;
+  --brand-soft: rgba(5, 150, 105, 0.1);
+  --brand-border: rgba(5, 150, 105, 0.3);
+  --brand-text: #059669;
+
+  --hero-grad-from: #000000;
+  --hero-grad-to: #666666;
+  --tagline-muted: rgba(9, 9, 11, 0.25);
+}
+
+html.dark {
+  /* Dark Mode Tokens (strictly from B4 palette) */
+  --bg-page: #000000;
+  --bg-surface: #181818;
+  --bg-elevated: #1f1f1f;
+  --bg-subtle: #272727;
+  --bg-band: #131209;
+  --border-subtle: #272727;
+  --border-strong: #313131;
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+  --text-muted: #8c8c8c;
+
+  /* Brand Emerald (Dark) */
+  --brand: #10b981;
+  --brand-hover: #34d399;
+  --brand-ink: #022c22;
+  --brand-soft: rgba(16, 185, 129, 0.14);
+  --brand-border: rgba(16, 185, 129, 0.35);
+  --brand-text: #34d399;
+
+  --hero-grad-from: #ffffff;
+  --hero-grad-to: #9b9b9b;
+  --tagline-muted: rgba(255, 255, 255, 0.28);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  transition:
+    background-color 300ms var(--ease-base),
+    color 300ms var(--ease-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Named text styles from B1 Typography registered as Tailwind v4 @utility */
+@utility heading-1 {
+  font-size: 3.75rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@utility heading-2 {
+  font-size: 3rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@utility heading-3 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@utility heading-4 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+@utility heading-5 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+@utility heading-6 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+@utility title-1 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+@utility title-2 {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+@utility title-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+@utility title-4 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+@utility title-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+@utility body-1 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+@utility body-2 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+@utility body-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+@utility body-4 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+@utility body-5 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+@utility body-6 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+@utility button-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+
+@utility button-md {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
+@utility button-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+@utility button-xsm {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+
+@utility caption-1 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+@utility caption-2 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+@utility caption-3 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+@utility caption-4 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+@utility caption-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+/* Hero text gradient (the only permitted gradient, on hero heading text only) */
+.hero-heading-gradient {
+  background: linear-gradient(to right, var(--hero-grad-from), var(--hero-grad-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hero entrance animation (transform + opacity only, base curve) */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: heroRise 700ms var(--ease-base) both;
+}
+
+.hero-enter-delay-1 {
+  animation: heroRise 700ms var(--ease-base) 90ms both;
+}
+
+.hero-enter-delay-2 {
+  animation: heroRise 700ms var(--ease-base) 180ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter,
+  .hero-enter-delay-1,
+  .hero-enter-delay-2 {
+    animation: none;
+  }
+}
+
+/* Scroll reveal animation (transform + opacity only, base curve) */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 700ms var(--ease-base),
+    transform 700ms var(--ease-base);
+}
+
+.reveal-section[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section {
+    transform: none;
+    transition: opacity 300ms var(--ease-base);
+  }
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://inventflow.com.ng/sitemap.xml

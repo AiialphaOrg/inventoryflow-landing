@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem('inventflow-theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <title>Inventory Flow | Offline First POS and Stock Control for Retail</title>
+    <meta
+      name="description"
+      content="Run POS, multi branch inventory, Bluetooth thermal receipts, and double entry accounting on Android, iOS, and Web even without internet."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://inventflow.com.ng/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://inventflow.com.ng/" />
+    <meta property="og:title" content="InventFlow | Offline First POS and Stock Control" />
+    <meta
+      property="og:description"
+      content="Offline first POS, stock tracking, NRS compliant e invoicing, and automatic background sync for retail shops, pharmacies, and wholesalers."
+    />
+    <meta property="og:image" content="https://inventflow.com.ng/images/hero-full.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[var(--bg-page)] text-[var(--text-primary)] antialiased selection:bg-[var(--brand)] selection:text-[var(--brand-ink)]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
